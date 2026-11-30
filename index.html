@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171713">
+  <meta name="description" content="ZENVY — мессенджер с чатами, контактами и ботами в эстетике Banana Liquid Glass.">
+  <title>ZENVY — общение в новом свете</title>
+  <style>
+    :root{--ink:#191a14;--muted:#77796c;--cream:#f5f0dc;--yellow:#f6d85b;--lime:#d8e78b;--glass:rgba(255,255,255,.48);--line:rgba(255,255,255,.66)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      background:radial-gradient(ellipse at 12% 4%,#fff5b7 0,transparent 30%),radial-gradient(ellipse at 90% 25%,#dceba7 0,transparent 28%),linear-gradient(145deg,#f7f2df,#e9e7d2 55%,#f8f0d4);overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E")}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:2px}
+    .brandmark{width:38px;height:38px;border-radius:13px;background:linear-gradient(145deg,#fff8c9,#edcf48 55%,#c9d77c);display:grid;place-items:center;box-shadow:inset 1px 2px 4px #fff,0 7px 18px #9b8a3440;font-size:20px}
+    .navtag{font-size:13px;color:#686a5e;padding:10px 15px;border:1px solid #fff9;border-radius:999px;background:#ffffff45;backdrop-filter:blur(16px)}
+    .hero{min-height:630px;display:grid;grid-template-columns:1.04fr .96fr;align-items:center;gap:30px;padding:35px 0 70px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:9px 14px;border:1px solid #fff;background:#ffffff70;border-radius:999px;color:#6b6b52;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;box-shadow:inset 0 1px 0 #fff;backdrop-filter:blur(14px)}
+    .dot{width:7px;height:7px;border-radius:50%;background:#a6b75d;box-shadow:0 0 12px #9eb34b}
+    h1{font-size:clamp(54px,8vw,94px);line-height:.93;letter-spacing:-6px;margin:25px 0 22px;font-weight:850}
+    h1 span{display:block;color:#a28b24}
+    .intro{font-size:18px;line-height:1.65;color:#66685d;max-width:510px;margin:0 0 30px}
+    .actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:11px;text-decoration:none;padding:16px 23px;border-radius:18px;font-weight:800;transition:.22s transform,.22s box-shadow}
+    .btn:hover{transform:translateY(-3px)}
+    .primary{color:#26230f;background:linear-gradient(135deg,#fff2a5,#f1d34e 58%,#dce58b);box-shadow:0 12px 30px #a28d3340,inset 0 1px 0 #fff}
+    .secondary{color:#505244;border:1px solid #fff;background:#ffffff60;backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 #fff}
+    .subnote{font-size:12px;color:#8b8b7c;margin-top:15px}
+    .visual{position:relative;min-height:480px;display:grid;place-items:center}
+    .orb{position:absolute;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fffbd9 0,#f6df75 28%,#d9df91 55%,#c6cda1 75%,#ffffff66 100%);filter:blur(.2px);opacity:.78;box-shadow:inset -22px -25px 50px #9e9b5b40,inset 15px 15px 35px #fff9,0 35px 80px #9e965233}
+    .phone{position:relative;width:245px;height:455px;border-radius:38px;padding:10px;background:linear-gradient(145deg,#fff,#b9b69a 45%,#fff);box-shadow:0 35px 70px #57523935,inset 0 1px 3px #fff;transform:rotate(-5deg);z-index:2}
+    .screen{height:100%;border-radius:30px;overflow:hidden;padding:22px 15px;background:linear-gradient(160deg,#f9f4df,#e8e8d2);position:relative}
+    .island{width:74px;height:17px;border-radius:20px;background:#28291f;margin:-13px auto 23px}
+    .apphead{display:flex;align-items:center;justify-content:space-between;font-weight:850;letter-spacing:1.5px;font-size:15px;margin-bottom:19px}
+    .avatar{width:35px;height:35px;border-radius:13px;background:linear-gradient(145deg,#fff2a1,#d4dc87);display:grid;place-items:center}
+    .search{padding:10px 12px;border-radius:13px;background:#ffffffa8;color:#999987;font-size:10px;margin-bottom:17px;border:1px solid #fff}
+    .chat{display:flex;gap:10px;align-items:center;padding:11px 8px;border-radius:15px;margin-bottom:7px;background:#ffffff70;border:1px solid #fff9;box-shadow:0 4px 12px #7d79521a}
+    .chatpic{width:35px;height:35px;border-radius:13px;flex:none;background:linear-gradient(145deg,#f5d96a,#d1df9b);display:grid;place-items:center;font-size:14px}
+    .chattext{min-width:0;flex:1}.chattext b{display:block;font-size:10px;margin-bottom:4px}.chattext small{font-size:8px;color:#858675;white-space:nowrap}
+    .time{font-size:8px;color:#969786;align-self:flex-start}
+    .navglass{position:absolute;bottom:15px;left:15px;right:15px;padding:10px 6px;border-radius:18px;background:#ffffffb8;border:1px solid #fff;display:flex;justify-content:space-around;box-shadow:0 8px 20px #827c4630;backdrop-filter:blur(15px);font-size:9px;color:#858573}
+    .navglass b{color:#8e791b;background:#f8e98e;border-radius:10px;padding:7px 9px;margin-top:-4px}
+    .float{position:absolute;z-index:3;padding:13px 17px;border:1px solid #fff;background:#ffffff85;backdrop-filter:blur(18px);border-radius:17px;box-shadow:0 14px 35px #79704425;color:#66664e;font-size:12px}
+    .float.one{right:0;top:76px;transform:rotate(5deg)}.float.two{left:0;bottom:76px;transform:rotate(-5deg)}
+    .section{padding:60px 0 80px}
+    .section h2{text-align:center;font-size:clamp(32px,5vw,48px);letter-spacing:-2px;margin:0 0 13px}
+    .sectionlead{text-align:center;color:#77796b;margin:0 auto 35px;max-width:550px;line-height:1.6}
+    .features{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .feature{min-height:170px;padding:22px;border:1px solid #fff;background:linear-gradient(145deg,#ffffffa6,#ffffff45);border-radius:24px;box-shadow:inset 0 1px 0 #fff,0 14px 35px #8e89531a;backdrop-filter:blur(18px)}
+    .ico{width:43px;height:43px;border-radius:15px;background:linear-gradient(145deg,#fff3ad,#e1df9a);display:grid;place-items:center;font-size:20px;margin-bottom:17px;box-shadow:inset 0 1px 0 #fff}
+    .feature h3{margin:0 0 7px;font-size:16px}.feature p{margin:0;color:#7b7c70;font-size:13px;line-height:1.5}
+    .downloadbox{margin:0 auto 85px;padding:42px 25px;text-align:center;border-radius:30px;border:1px solid #fff;background:linear-gradient(130deg,#ffffffb8,#ffffff55);box-shadow:inset 0 1px 0 #fff,0 24px 60px #7b76401c;backdrop-filter:blur(20px)}
+    .downloadbox h2{font-size:clamp(30px,5vw,46px);letter-spacing:-2px;margin:0 0 12px}.downloadbox p{color:#747668;margin:0 auto 24px;line-height:1.6}
+    footer{padding:25px 0 35px;border-top:1px solid #ffffffa6;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#858675;font-size:12px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;padding-top:45px;text-align:center}.intro{margin-left:auto;margin-right:auto}.actions{justify-content:center}.visual{min-height:460px;margin-top:10px}.features{grid-template-columns:repeat(2,1fr)}h1{letter-spacing:-4px}}
+    @media(max-width:480px){.wrap{width:min(100% - 28px,1120px)}nav{height:70px}.navtag{font-size:11px}.hero{padding-bottom:35px}.visual{min-height:420px;transform:scale(.9);margin:-5px -20px}.orb{width:300px;height:300px}.phone{width:225px;height:420px}.float.one{right:-1px}.float.two{left:-1px}.features{grid-template-columns:1fr}.feature{min-height:0}.downloadbox{padding:34px 18px;margin-bottom:55px}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <nav>
+      <div class="brand"><div class="brandmark">✦</div> ZENVY</div>
+      <div class="navtag">BANANA LIQUID GLASS</div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <div class="eyebrow"><span class="dot"></span> Новый взгляд на общение</div>
+        <h1>Общение.<span>В новом свете.</span></h1>
+        <p class="intro">ZENVY — мессенджер, где переписки, контакты и боты встречаются в одном пространстве. Лёгкая атмосфера, выразительный дизайн и твой собственный ритм общения.</p>
+        <div class="actions">
+          <a class="btn primary" href="zenvy.apk" download><span>↓</span> Скачать ZENVY</a>
+          <a class="btn secondary" href="#features">Узнать больше <span>↘</span></a>
+        </div>
+        <div class="subnote">Android · APK · Установочный файл около 54 МБ</div>
+      </div>
+
+      <div class="visual" aria-label="Декоративная иллюстрация интерфейса мессенджера">
+        <div class="orb"></div>
+        <div class="float one">✧ Твой стиль общения</div>
+        <div class="float two">◉ Всё важное рядом</div>
+        <div class="phone">
+          <div class="screen">
+            <div class="island"></div>
+            <div class="apphead"><span>ZENVY</span><div class="avatar">✦</div></div>
+            <div class="search">⌕ &nbsp; Поиск</div>
+            <div class="chat"><div class="chatpic">☀</div><div class="chattext"><b>Избранное</b><small>Сохраняй важное здесь</small></div><div class="time">12:40</div></div>
+            <div class="chat"><div class="chatpic">✿</div><div class="chattext"><b>Друзья</b><small>Будь на связи</small></div><div class="time">11:28</div></div>
+            <div class="chat"><div class="chatpic">◈</div><div class="chattext"><b>Идеи и планы</b><small>Новые сообщения</small></div><div class="time">Вчера</div></div>
+            <div class="chat"><div class="chatpic">✧</div><div class="chattext"><b>ZENVY Bot</b><small>Твои боты — твои правила</small></div><div class="time">Пн</div></div>
+            <div class="navglass"><span>⌂<br>Главная</span><b>♧<br>Контакты</b><span>◇<br>Боты</span><span>◉<br>Профиль</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="features">
+      <h2>Всё нужное. В одном месте.</h2>
+      <p class="sectionlead">ZENVY объединяет основные разделы мессенджера в цельном интерфейсе с мягкими оттенками и эффектом жидкого стекла.</p>
+      <div class="features">
+        <article class="feature"><div class="ico">✉</div><h3>Переписки</h3><p>Общайся и возвращайся к важным диалогам.</p></article>
+        <article class="feature"><div class="ico">♧</div><h3>Контакты</h3><p>Люди, с которыми хочется оставаться на связи.</p></article>
+        <article class="feature"><div class="ico">◇</div><h3>Боты</h3><p>Отдельное пространство для ботов и новых возможностей.</p></article>
+        <article class="feature"><div class="ico">◉</div><h3>Профиль</h3><p>Твоё пространство и настройки в одном разделе.</p></article>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <div class="downloadbox">
+        <h2>Попробуй ZENVY</h2>
+        <p>Скачай установочный файл для Android и открой для себя новый стиль общения.</p>
+        <a class="btn primary" href="zenvy.apk" download><span>↓</span> Скачать APK</a>
+        <div class="subnote">Если установка не начинается, открой скачанный APK через приложение «Файлы».</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="brand"><div class="brandmark">✦</div> ZENVY</div>
+    <div>© 2026 ZENVY · Мессенджер нового настроения</div>
+  </footer>
+</body>
+</html>
